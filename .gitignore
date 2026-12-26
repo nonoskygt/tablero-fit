@@ -1,0 +1,21 @@
+# Android / Gradle
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+.idea/
+*.iml
+captures/
+.cxx/
+
+# Basura de herramientas, no del proyecto.
+.playwright-mcp/
+
+# Windows crea un fichero llamado `nul` cuando algo redirige a `2>nul` desde un
+# shell POSIX: alli `nul` no es el aparato nulo, es un nombre de fichero mas.
+nul
+
+# El mapa pesa 129 MB (GitHub no acepta mas de 100 por archivo). De donde
+# bajarlo y su SHA-256: docs/MAPA.md
+fit/src/main/assets/guatemala.map

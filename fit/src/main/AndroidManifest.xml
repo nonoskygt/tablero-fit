@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:installLocation="internalOnly">
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- INTERNET va solo en la version de pruebas (src/debug): esta app no la usa. -->
+
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <!-- hasFragileUserData: al desinstalar, Android pregunta si conservar los datos.
+         allowBackup=false: la copia es la nuestra, en la carpeta Fit. -->
+    <application
+        android:name=".FitApp"
+        android:allowBackup="false"
+        android:hasFragileUserData="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="Fit"
+        android:requestLegacyExternalStorage="true"
+        android:theme="@style/Theme.Oscuro"
+        tools:targetApi="q">
+
+        <activity
+            android:name=".ui.TableroActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|uiMode|density"
+            android:screenOrientation="sensorLandscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ui.DatosActivity" android:screenOrientation="sensorLandscape" />
+        <activity android:name=".ui.CodigosActivity" android:screenOrientation="sensorLandscape" android:windowSoftInputMode="adjustPan" />
+        <activity android:name=".ui.RecorridosActivity" android:screenOrientation="sensorLandscape" />
+        <activity android:name=".ui.MapaActivity" android:screenOrientation="sensorLandscape" />
+        <activity android:name=".ui.GasolinaActivity" android:screenOrientation="sensorLandscape" />
+        <activity android:name=".ui.HorasActivity" android:screenOrientation="sensorLandscape" />
+        <activity android:name=".ui.ConfiguracionActivity" android:screenOrientation="sensorLandscape" />
+
+        <service android:name=".GrabacionService" android:exported="false" android:foregroundServiceType="location" />
+
+        <receiver android:name=".BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
